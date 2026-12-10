@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint listed below."
+title: "Unit distances and rich spheres in three dimensions"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: CC-BY-4.0
+authors: &authors
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+preferred-citation:
+  type: unpublished
+  title: "Unit distances and rich spheres in three dimensions"
+  authors: *authors
+  year: 2026

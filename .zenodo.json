@@ -1,0 +1,30 @@
+{
+  "title": "Unit distances and rich spheres in three dimensions",
+  "version": "1.0.0",
+  "publication_date": "2026-12-10",
+  "publisher": "Zenodo",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every ε &gt; 0, a set of n points in Euclidean three-space spans O<sub>ε</sub>(n<sup>103/69 + ε</sup>) unit distances. The proof cuts intersection circles within blocks of centers and counts unit-sphere incidences on the partition surfaces.</p><p>For m points and s ≥ 2, the number of k-rich spheres with at most k/s points on any circle is O<sub>ε</sub>(m<sup>ε</sup>(m<sup>4</sup>/k<sup>11/2</sup> + m<sup>2</sup>/(sk<sup>2</sup>) + m/k)). A parallel-layer construction attains order m<sup>2</sup>/(sk<sup>2</sup>) and shows that the power of s is sharp.</p>",
+  "keywords": [
+    "unit distances",
+    "incidence geometry",
+    "polynomial partitioning",
+    "rich spheres",
+    "pseudo-segments"
+  ]
+}

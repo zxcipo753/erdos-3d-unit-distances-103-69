@@ -1,0 +1,208 @@
+{
+  "layered_geometry": {
+    "K": 20100,
+    "L": 1200,
+    "four_point_determinants": 61200,
+    "h": 3,
+    "k": 18,
+    "m": 21600,
+    "maximum_circle_populations": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "point_membership_tests": 432000,
+    "sample_spheres_a_b": [
+      [
+        400,
+        1
+      ],
+      [
+        400,
+        100
+      ],
+      [
+        600,
+        1
+      ],
+      [
+        600,
+        100
+      ],
+      [
+        401,
+        15
+      ],
+      [
+        414,
+        44
+      ],
+      [
+        427,
+        73
+      ],
+      [
+        440,
+        4
+      ],
+      [
+        453,
+        33
+      ],
+      [
+        467,
+        62
+      ],
+      [
+        480,
+        91
+      ],
+      [
+        493,
+        22
+      ],
+      [
+        506,
+        51
+      ],
+      [
+        519,
+        80
+      ],
+      [
+        533,
+        11
+      ],
+      [
+        546,
+        40
+      ],
+      [
+        559,
+        69
+      ],
+      [
+        572,
+        98
+      ],
+      [
+        585,
+        29
+      ],
+      [
+        599,
+        58
+      ]
+    ],
+    "triples_per_sphere": 816,
+    "triples_total": 16320,
+    "u": 6
+  },
+  "rich_sphere_estimates": {
+    "level_monomials_m_k": [
+      [
+        "4",
+        "-11/2"
+      ],
+      [
+        "4",
+        "-11/2"
+      ],
+      [
+        "4",
+        "-6"
+      ]
+    ],
+    "parameter_examples": {
+      "root_only": 17,
+      "subdivided": 10
+    },
+    "path_loss_fraction_at_most": "13/200",
+    "survivor_bound": "16 u_J/k",
+    "terminal_constant": "1/100"
+  },
+  "sharpness": {
+    "circle_fraction": "1/3",
+    "fixed_layer_powers_in_L": {
+      "m/k": 1,
+      "m^4/k^5": 1,
+      "spheres": 2
+    },
+    "gaps_in_s": [
+      "4C-8",
+      "6C-c1-15/2",
+      "p-1",
+      "3"
+    ],
+    "loss_examples": 9,
+    "sphere_exponent_in_s": 7,
+    "strict_alpha": "2/5"
+  },
+  "status": "PASS",
+  "surface_and_query_tree": {
+    "cell_population_lower_bound": "1/4 (strict)",
+    "integer_cases": 4960,
+    "losses_in_units_of_epsilon": {
+      "initial_cuts": "4/115",
+      "leaf_mixed": "1/20",
+      "rho": "1/20",
+      "separator_mixed": "3/50"
+    }
+  },
+  "unit_distance_exponents": {
+    "cost_exponents": {
+      "circle_visits": "103/69",
+      "coarse_cells": "13/23",
+      "exceptional_centers": "85/69",
+      "exceptional_surfaces": "103/69",
+      "fine_cells": "17/23",
+      "fine_visits": "103/69",
+      "initial_cuts": "103/69",
+      "leaf_incidences": "103/69",
+      "linear_queries": "95/69",
+      "separator_centers": "101/69",
+      "separators": "103/69",
+      "tangencies": "29/23"
+    },
+    "dual_sum": 23,
+    "dual_weights": {
+      "circle_visits": 2,
+      "fine_visits": 13,
+      "initial_cuts": 2,
+      "leaf_incidences": 6
+    },
+    "previous": "295/197",
+    "saving_ratio": "197/69",
+    "scales": {
+      "D": "17/69",
+      "R": "13/69",
+      "T": "16/69"
+    },
+    "target": "103/69",
+    "tight_costs": [
+      "fine_visits",
+      "exceptional_surfaces",
+      "separators",
+      "leaf_incidences",
+      "circle_visits",
+      "initial_cuts"
+    ]
+  }
+}

@@ -1,0 +1,944 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=0.95in,bottom=1.0in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Unit distances and rich spheres in three dimensions},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{0.8em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arxivzahl}{\href{https://arxiv.org/abs/1706.05118v3}{arXiv:1706.05118v3}}
+\title{Unit distances and rich spheres\\in three dimensions}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that \(n\) points in Euclidean three-space span
+\(O_\eps(n^{103/69+\eps})\) unit distances for every \(\eps>0\).
+The saving below \(3/2\) increases from \(1/394\) to \(1/138\).
+The proof keeps track of which centers generate each intersection circle
+and uses a single cutting of the circles in each block of centers.
+We also bound the number of \(k\)-rich spheres for which each circle
+contains at most \(k/s\) points. For \(s\ge2\) the bound is
+\(O_\eps(m^\eps(m^4/k^{11/2}+m^2/(sk^2)+m/k))\) on a set of \(m\) points.
+A construction on parallel planes gives the sharp power of \(s\) in
+the second term.
+\end{abstract}
+
+\section*{Introduction}
+Let \(u_3(n)\) denote the maximum number of unordered pairs at unit
+distance among \(n\) distinct points in \(\R^3\). The lattice construction
+in Erd\H{o}s's work gives a lower-bound exponent of \(4/3\) \cite{erdos}.
+Clarkson, Edelsbrunner, Guibas, Sharir and Welzl bounded \(u_3(n)\)
+by \(n^{3/2}\) times a slowly growing factor \cite{cegsw}.
+Kaplan, Matou\v{s}ek, Safernov\'a and Sharir \cite{kmss}, and
+independently Zahl \cite{zahl13}, obtained \(O(n^{3/2})\).
+Zahl's spatial circle cutting reduced the exponent to
+\(295/197+\eps=3/2-1/394+\eps\) \cite{zahl,erratum}.
+
+\begin{mainthm}\label{thm:A}
+For every \(\eps>0\),
+\[
+   u_3(n)=O_\eps\!\left(n^{103/69+\eps}\right)
+         =O_\eps\!\left(n^{3/2-1/138+\eps}\right).
+\]
+\end{mainthm}
+
+For a finite point set \(P\), a sphere is \(k\)-rich if it contains at
+least \(k\) points of \(P\). All spheres have positive radius, and a circle
+means a circle of positive radius. The spheres in the next two theorems
+may have different radii.
+
+\begin{mainthm}\label{thm:B}
+Let \(P\subset\R^3\) have \(m\ge2\) points, let \(k\ge3\) be an integer,
+and let \(s\ge2\).
+Suppose each of \(K\) distinct \(k\)-rich spheres contains at most
+\(k/s\) points of \(P\) on any one circle. For every \(\eps>0\),
+\begin{equation}\label{eq:rich}
+   K\ll_\eps m^\eps
+     \left(\frac{m^4}{k^{11/2}}+\frac{m^2}{s k^2}+\frac{m}{k}\right).
+\end{equation}
+For any fixed \(s_*>1\), the same estimate holds on \(s\ge s_*\)
+with a constant depending also on \(s_*\).
+\end{mainthm}
+
+\begin{mainthm}\label{thm:C}
+For every \(p>1\) there are families satisfying the hypotheses of
+Theorem~\ref{thm:B}, with \(s\to\infty\) and \(K\asymp m^2/(sk^2)\),
+for which
+\[
+  m^\eps\left(\frac{m^4}{k^5}+\frac{m^2}{s^p k^2}+\frac{m}{k}\right)=o(K)
+\]
+for all sufficiently small fixed \(\eps>0\). Given any fixed \(c_1\ge0\),
+the families can also be chosen so that \(m^\eps s^{c_1}m^4/k^{11/2}=o(K)\).
+\end{mainthm}
+
+\paragraph{Proof overview.}
+Two centers in one partition cell give a circle of common unit
+neighbors. In Zahl's reduction a degree \(D\) controls both the
+\(O(nD^2)\) cost of visiting cells and the size \(O(n^2/D^3)\) of the
+pooled circle family. The subsequent point--circle estimates, including
+the contributions on rich spheres, balance the cell cost at
+\(D=n^{49/197}\) \cite[\S6]{zahl}. We keep a coarser block at scale \(R\)
+around each group of fine cells. On any fixed-degree surface the
+original unit spheres satisfy Lemma~\ref{lem:surface}, even when many of
+their intersection circles lie on that surface. Away from such surfaces
+we cut the circles once per block. A tree of depth
+\(\lceil\log_b T\rceil\) then reduces the number of query points per
+leaf. A cut already made is paid for just once, even if the supporting
+circle visits many leaves. These three choices balance the six
+terms in Table~\ref{tab:costs}. This proof of Theorem~\ref{thm:A}
+is independent of Theorem~\ref{thm:B}.
+
+For rich spheres the obstruction comes from parallel sections. A sphere
+can meet \(h\) point layers in \(h\) circles carrying \(k/h\) points
+each. Sharing these circles produces order \(m^2/(hk^2)\) spheres. To
+recover the factor \(1/h\) in an upper bound, we remove rich circles
+one at a time and count the spheres on which their assigned points
+accumulate. In the four-dimensional space of spheres each circle gives
+a line. A weighted point--line estimate accounts for those spheres,
+and simplex cuttings reduce the point lists for the rest.
+Section~\ref{sec:layers} also compares the layered example with a
+rich-sphere estimate attributed to Apfelbaum and Sharir in \arxivzahl.
+
+\section{Unit distances}\label{sec:unit}
+Write \(S_a=\{x:\norm{x-a}=1\}\).
+For points \(Q\) and geometric objects \(\mathcal F\), let
+\(I(Q,\mathcal F)=\sum_{F\in\mathcal F}\card{Q\cap F}\).
+For a set \(A\) of centers write \(I_1(Q,A)=I(Q,\{S_a:a\in A\})\).
+Throughout this section \(n\) bounds both the center and query
+populations. Constants implicit in \(\ll_b\) may depend on \(b\).
+
+\subsection{Unit spheres on a fixed-degree surface}
+A surface may carry many circles from pairs of centers. For the queries
+on it, we can recover the restrictions imposed by the radii of the
+original spheres. Three queries have at most two common centers, and an
+intersection curve can have multiplicity at most two. The powers
+\(3/5\) and \(4/5\) below are the planar incidence exponents for
+curves with three degrees of freedom \cite{ps}.
+
+\begin{lemma}\label{lem:surface}
+Let \(f\in\R[x_1,x_2,x_3]\) be nonzero of degree at most \(b\).
+For \(M\) points \(Q\subset Z(f)\) and a set \(X\) of \(A\) distinct unit-sphere centers,
+\begin{equation}\label{eq:surface}
+  I_1(Q,X)\ll_b M^{3/5}A^{4/5}+M+A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume both sets are nonempty and \(\deg f\ge1\).
+A unit sphere has an irreducible quadratic equation and its real
+locus is Zariski dense in the complex quadric. Thus at most
+\(\lfloor b/2\rfloor\) of the spheres lie in \(Z(f)\), accounting for
+\(O_b(M)\) incidences. Each other sphere meets the complex zero set of
+\(f\) in degree \(O_b(1)\) and dimension at most one. Keep its
+irreducible curve components having infinitely many real affine points.
+The remaining real points cost \(O_b(1)\) per sphere. Indeed, a component
+distinct from its conjugate has real points only in their intersection,
+and a conjugation-invariant curve with finite real locus has only
+singular real points. B\'ezout's theorem, the bounded degree of the
+singular locus, and the degree bound for zero-dimensional components
+give the assertion.
+
+A retained component common to two distinct unit spheres is the
+complexification of their real intersection circle. Indeed, subtracting
+their equations gives a plane, and the infinitely many real points
+exclude a tangent or empty section. For a circle of radius \(r\), the possible centers of a
+unit sphere containing it have signed offsets \(t\) along its normal
+axis satisfying \(t^2=1-r^2\). Each retained component therefore occurs
+at most twice. There are \(O_b(A)\) distinct components.
+
+Project their complex projective closures from a real point of the
+plane at infinity to a plane. The center of projection can avoid all
+these curves, the directions joining distinct queries, and all directions
+from any query off a given curve to that curve. For the last assertion,
+the Zariski closure of the set of directions has dimension at most one
+in the projective plane of directions. For each pair of distinct curves
+also choose a real affine point on one off the other, and impose the
+same exclusion. A finite union of these proper closed sets cannot cover
+the real plane of directions. The projective images are closed, since
+the projections on the curves are morphisms from projective curves.
+A collapsed curve would be a line through the center of projection.
+We obtain distinct irreducible plane curves of degree \(O_b(1)\) and
+an injective image of \(Q\). Incidence with the projected Zariski closure
+is equivalent to incidence with the original curve at each query.
+
+Three distinct collinear points lie on no sphere. Three noncollinear
+points determine a circumcircle and hence lie on at most two unit
+spheres. Consequently a triple of projected queries belongs to
+\(O_b(1)\) projected curves. For any \(m'\) projected queries and
+\(a'\) curves let \(d_\gamma\) be the number of those queries on
+\(\gamma\). Counting triples gives
+\(\sum_\gamma(d_\gamma-2)_+^3\le6\sum_\gamma\binom{d_\gamma}{3}
+\ll_b(m')^3\), where \(x_+=\max(x,0)\). H\"older's inequality gives
+\begin{equation}\label{eq:triple}
+    \sum_\gamma d_\gamma\ll_b m'(a')^{2/3}+a'.
+\end{equation}
+If \(M<A^{1/3}\) this is \(O_b(A)\). If \(M\ge A^2\), counting
+pairs of curves at each query and applying B\'ezout gives
+\(O_b(M+A^2)=O_b(M)\).
+
+In the remaining range set \(z=\lceil M^{3/5}A^{-1/5}\rceil\).
+Then \(z\asymp M^{3/5}A^{-1/5}\) and
+\(M/z^2\ge(A^2/M)^{1/5}/4>1/4\).
+Apply planar polynomial partitioning \cite{gk} to the projected
+queries with degree \(z\). Off the zero set of the resulting
+polynomial \(g\) there are \(O(z^2)\) connected cells, each with
+\(O(M/z^2)\) queries. A curve meets \(O_b(z)\) open cells by the
+component bound on a curve \cite{bb}. Thus the cell curve counts
+satisfy \(\sum_\tau a_\tau\ll_b Az\). Summing \eqref{eq:triple} by
+H\"older gives an open-cell contribution of order at most
+\[
+   (M/z^2)(z^2)^{1/3}(Az)^{2/3}+Az
+       = M A^{2/3}z^{-2/3}+Az .
+\]
+On \(Z(g)\), curves not contained in that set give \(O_b(Az)\)
+incidences by B\'ezout. Each contained curve gives a distinct
+irreducible factor of \(g\). Their number \(e\) is \(O_b(\min(A,z))\).
+The inequality \(d\le1+\binom d2\) at each query bounds their
+incidences by \(M+O_b(e^2)\ll_b M+Az\).
+The choice of \(z\) gives \eqref{eq:surface}, including the initial
+multiplicities and exceptional points.
+\end{proof}
+
+\subsection{Two partitions of the centers}
+Use copies \(P,Q\) of the given set for centers and queries.
+Then \(I_1(Q,P)\) is twice the number of unordered unit distances.
+We may take \(n\) sufficiently large. Put
+\begin{equation}\label{eq:scales}
+ D=\lfloor n^{17/69}\rfloor,\qquad
+ R=\lfloor n^{13/69}\rfloor,\qquad
+ T=\lfloor n^{16/69}\rfloor .
+\end{equation}
+A small displacement of the centers lets us control the occupancies of
+open partition cells while preserving all incidence information.
+Let \(4\eta\) be the smallest positive value of
+\(\bigl|\norm{p-q}-1\bigr|\) for \(p\in P,\ q\in Q\). The diagonal
+shows that \(0<\eta\le1/4\). Replace \(p\) by a proxy \(\tilde p\)
+within \(\eta/2\), and associate to \(q\) the shell
+\[
+  W_q=\{x:1-\eta\le\norm{x-q}\le1+\eta\}.
+\]
+Then \(\tilde p\in W_q\) precisely when \(\norm{p-q}=1\), with positive
+clearance from both shell boundaries. Block membership will refer to
+the proxy. The spheres \(S_p\) always have their original centers.
+
+Choose these displacements so that, for each integer \(e\le2D\), every
+set of at most \(\binom{e+3}{3}\) proxy evaluations is independent on
+polynomials of degree at most \(e\). The evaluations on all of \(\R^3\)
+span the dual polynomial space, so for each specified subset a
+maximal-rank minor is nonzero at some configuration. Simultaneous
+independence is a dense open condition on the proxy coordinates.
+
+Here is the consequence for a subset of \(N\) proxies. In the polynomial
+ham-sandwich construction \cite{gk}, bisect the current \(2^i\) sign
+classes with a nonzero polynomial of degree \(e_i\), where \(e_i\) is
+least with \(\binom{e_i+3}{3}>2^i\). At the proxies on this bisector,
+the evaluation functionals are independent, since a nonzero polynomial
+cannot vanish on a full basis of evaluations. Prescribe signs at its
+zeros to round both parts of each class to within one point of each
+other. Interpolation realizes these signs, and a small multiple of the
+interpolant preserves all strict signs. Perform this perturbation
+\emph{before} forming the classes for the next bisection. Since
+\(e_i\asymp 2^{i/3}\), a degree budget \(d\le D\) permits
+\(\asymp d^3\) sign classes. The product of the perturbed bisectors
+misses all \(N\) proxies. Its complement has \(O(d^3)\) connected open cells
+and each contains \(O(1+N/d^3)\) proxies. This sequential use of
+genericity will be needed only for the centers. For related treatments
+of partition zero sets see Matou\v{s}ek and Pat\'akov\'a \cite{mp}.
+
+First partition the proxies at degree \(R\). Each coarse cell contains
+\(O(n/R^3)\) centers. Call a block small if it has at most two
+centers. For a nonsmall coarse block \(B\), let \(Q_B\) consist of the
+queries with a unit neighbor in \(B\), and put \(M_B=\card{Q_B}\).
+If the whole coarse cell lies in \(W_q\), any fixed three centers of
+the block are unit neighbors of \(q\), which allows at most two such
+queries. Otherwise its connected open cell meets a boundary sphere
+of \(W_q\). Each of the two boundary spheres meets \(O(R^2)\) cells,
+by the component bound \cite{bb}. Thus
+\begin{equation}\label{eq:coarse}
+     \sum_B M_B\ll nR^2+R^3\ll nR^2 .
+\end{equation}
+
+For each nonsmall \(B\), apply a fresh partition of degree
+\(d=\lceil D/R\rceil\) to its proxies. A fine block consists of those
+proxies of \(B\) in one connected \emph{ambient} cell \(\tau\) of the
+new partition. Its population is \(O(n/D^3)\) since \(D^3\le n\).
+For a nonsmall fine block and a query with a neighbor in it, either
+\(\tau\subset W_q\), or \(\tau\) meets a boundary sphere. The first
+case allows at most two queries for the block, by fixing three of its
+proxies. Each \(q\in Q_B\) gives \(O(d^2)\) cells in the second case.
+Consequently the total number of nonempty query--nonsmall-fine-block
+adjacencies is
+\begin{equation}\label{eq:adj}
+    \ll \sum_B(M_Bd^2+d^3)\ll nD^2+D^3 .
+\end{equation}
+This uses the connectedness of \(\tau\) even if its intersection with
+the coarse cell is disconnected.
+
+All small coarse and fine blocks together account for \(X=O(D^3)\)
+centers. If they have degrees \(d_p\) into \(Q\), then
+\(\sum_p\binom{d_p}{3}\le2\binom n3\), since three queries have at
+most two common centers. The argument of \eqref{eq:triple} bounds
+their incidences by \(O(nX^{2/3}+X)=O(nD^2+D^3)\).
+
+\subsection{Keeping the circles of a block together}
+With a sufficiently large absolute \(c\), put
+\[
+ A_0=c\,n/R^3,\qquad M_0=c\,n/R,\qquad
+ L_0=c\,(n/R^3)(n/D^3).
+\]
+A coarse block \(B\) has at most \(A_0\) centers. Equation~\eqref{eq:coarse}
+gives \(\sum_B M_B\ll R^3M_0\). The number of unordered pairs of
+centers in the same nonsmall fine block of \(B\) is at most \(L_0\),
+by multiplying the largest fine population by the coarse population.
+For each such pair \(p,p'\) with \(0<\norm{p-p'}<2\), put
+\(S_p\cap S_{p'}\) in \(\cC_B\). Its radius is strictly between zero
+and one, and its two possible unit-sphere centers recover the pair.
+Thus all these circles are distinct. Pairs at separation two give at
+most one query each, and pairs farther apart give none.
+
+Some queries will be charged directly on surfaces. Suppose \(Y\) is
+the union of the remaining query lists in \(B\), and \(P_B^+\) is the
+union of its nonsmall fine blocks. For the number \(j\) of neighbors of
+\(q\) in one such block, use \(j\le\ind_{\{j>0\}}+\binom j2\).
+Summing over \(q\in Y\) and over the fine blocks gives
+\begin{equation}\label{eq:conversion}
+ I_1(Y,P_B^+) \le E_B+L_0+I(Y,\cC_B),
+\end{equation}
+where \(E_B\) is the number of nonempty adjacencies counted in
+\eqref{eq:adj} for \(B\). We apply \eqref{eq:conversion} once to this
+union of disjoint lists. In particular the number of leaves will play
+no part in either \(E_B\) or the tangency cost \(L_0\).
+
+We use the following form of Zahl's circle cutting, which builds on
+the algebraic curve cutting of Sharir and Zahl \cite{sz}. The numbering
+here and in Section~\ref{sec:layers} is that of \arxivzahl\
+\cite{zahl}. By Corollary~3.2 there, if at most \(B_*\) of \(N\)
+distinct circles lie on any common algebraic surface of degree at most
+\(400\), they can be cut into
+\begin{equation}\label{eq:cut}
+   O_\rho\bigl(N^{4/3+\rho}+N B_*^{1/2+\rho}\bigr)
+\end{equation}
+pseudo-segments for every \(\rho>0\). Here we test every hypersurface
+\(Z(g)\) for \(0\ne g\in\R[x_1,x_2,x_3]\), \(\deg g\le400\),
+including reducible ones. These are proper zero sets. In the proof of
+the corollary the exceptional surfaces are the bases of vertical
+hypersurfaces of degree at most \(100\cdot2^2\). The corrected
+Lemma~3.2 \cite{zahl,erratum} supplies a fixed finite set of
+directions. For two circles meeting in two points, some corresponding
+orthogonal projection is injective on the union of the two shorter
+arcs between them, provided each arc has length at most a hundredth
+of the circumference of its supporting circle. The bound
+\eqref{eq:cut} is the resulting bound for spatial circles. We use open
+arcs, on which a pair of distinct spatial points belongs to at most
+one arc.
+
+Fix \(\rho=\eps/20\). While a hypersurface of the stated degree
+contains more than \(L_0^{2/3}\) remaining circles of \(\cC_B\), select
+it and remove all circles it contains. At most \(L_0^{1/3}\) surfaces
+are selected. Assign each query on their union to the first surface
+containing it. If \(m_i\) queries are assigned to surface \(i\),
+then \(\sum_i m_i\le M_B\). Lemma~\ref{lem:surface} against the centers
+of \(B\), followed by H\"older, bounds their unit incidences by
+\begin{equation}\label{eq:exceptional}
+   O\bigl(M_B^{3/5}A_0^{4/5}L_0^{2/15}+M_B+A_0L_0^{1/3}\bigr).
+\end{equation}
+Every other query misses every removed circle. Denote the remaining
+queries by \(Q^*\) and the remaining circles by \(\cC^*\). The stopping
+rule gives the hypothesis of \eqref{eq:cut} with \(B_*=L_0^{2/3}\).
+
+For nonempty \(\cC^*\), use \eqref{eq:cut} and open any still closed
+circle at a point off \(Q_B\). The number of initial open arcs satisfies
+\begin{equation}\label{eq:initial}
+ N_{\rm arc}\ll_\eps L_0^{4/3+\rho}.
+\end{equation}
+The number of pairs consisting of a circle and one
+of its initial cut points is \(O(N_{\rm arc}+L_0)\). We allow this
+many incidences once in \(B\), including cuts shared by several
+circles with their proper multiplicities.
+
+\subsection{Partitioning the queries}
+Fix an integer \(b\ge4\). For a degree-\(b\) partition of a finite
+point set, the number of open cells is at most \(C_0b^3\), the
+population of each is at most \(C_1 M/b^3\) when \(M>b^3\), and
+a unit sphere meets at most \(C_2b^2\) open cells
+\cite{gk,bb}. The first two bounds are the point case
+\(e=0,\ f=d=3\) of Theorem~2.1 in \arxivzahl. The component estimate
+for the last is Theorem~2.3 there. The constants \(C_i\) are absolute.
+For \(H=\max(3,C_0,C_1,C_2)\) choose \(b=b(\eps)\) large enough
+that \((16/69)\log_b H\le\eps/20\). Write \(\ell=\lceil\log_b T\rceil\).
+Then \(T\le b^\ell\le bT\) and
+\begin{equation}\label{eq:tree-loss}
+     3^\ell\le H^\ell\le H n^{\eps/20}.
+\end{equation}
+
+The root carries \(Q^*\), all original centers of \(B\), the full
+circles of \(\cC^*\), and their initial open arcs. At a node \(u\)
+write \(Q_u,P_u,\cC_u,\mathcal A_u\) for these four lists. Stop at
+depth \(\ell\), or when \(\card{Q_u}\le b^3\). At every other node
+take a degree-\(b\) polynomial partition \(f_u\) of \(Q_u\).
+Charge every query on \(Z(f_u)\) directly against \(P_u\) by
+Lemma~\ref{lem:surface}. Route the other queries to their open cells.
+A child inherits from the parent the centers whose spheres meet its
+ambient cell and the full circles meeting that cell. A sphere through a
+query meets every open cell on its path, so this retains every center
+needed for a direct charge.
+
+The arc list has a different propagation rule. Its members already lie
+in the intersection of the open cells on the path. A circle contained
+in \(Z(f_u)\) has no open child to visit. Any other circle meets
+\(Z(f_u)\) in at most \(2b\) points, by B\'ezout in its plane, and
+visits at most \(2b+1\le3b\) children. Delete those intersection
+points from the arcs actually present at \(u\). Each connected piece
+goes to its unique open child. On a given circle these open arcs
+are disjoint, so the \emph{total} increase in their number at this
+node is at most \(2b\), however many arcs have arrived.
+
+At depth \(i<\ell\) set \(t=b^i\), and for subdivided nodes put
+\(a_u=\card{Q_u\cap Z(f_u)}\). We have
+\(\sum_u a_u\le M_B\), \(\card{Q_u}\le C_1^iM_B/t^3\), and
+\(\sum_u\card{P_u}\le C_2^iA_0t^2\). H\"older therefore gives
+\begin{align*}
+ \sum_u a_u^{3/5}\card{P_u}^{4/5}
+ &\le \left(\sum_u a_u^3\right)^{1/5}
+       \left(\sum_u\card{P_u}\right)^{4/5}  \\
+ &\le (C_1^2 C_2^4)^{i/5} M_B^{3/5}A_0^{4/5}t^{2/5}.
+\end{align*}
+Across all levels each separator query occurs just once.
+Summing the other terms geometrically and using \eqref{eq:tree-loss}
+bounds all separator incidences by
+\begin{equation}\label{eq:sep}
+   O_\eps\!\left(n^{\eps/4}
+     \bigl(M_B^{3/5}A_0^{4/5}T^{2/5}+M_B+A_0T^2\bigr)\right).
+\end{equation}
+Indeed \((C_1^2 C_2^4)^{\ell/5}\le H^{6\ell/5}\). The constant of
+Lemma~\ref{lem:surface} for the fixed degree \(b\) occurs as a
+single factor in the sum.
+
+Write \(L_v=\card{\cC_v}\) and \(F_v=\card{\mathcal A_v}\) at a
+leaf \(v\). There are at most \((3b)^iL_0\) full-circle visits at
+level \(i\). The geometric series over all levels includes the
+early leaves, and the increase in the arc count telescopes over
+the tree. We obtain
+\begin{align}
+  \sum_v L_v &\ll_\eps n^{\eps/20}L_0 T, \label{eq:visits}\\
+  \sum_v F_v
+   &\le N_{\rm arc}+2b L_0\sum_{i<\ell}(3b)^i
+       \ll_\eps n^{\eps/4}(L_0^{4/3}+L_0T). \label{eq:pieces}
+\end{align}
+The sum in \eqref{eq:pieces} is over \(0\le i<\ell\).
+Here \(L_0\ll n^{48/69}\), so the internal loss \(L_0^\rho\)
+in \eqref{eq:initial} fits within \(O_\eps(n^{\eps/20})\).
+A leaf query lies in all its path's open cells. Any circle incidence
+there is on a carried piece, except possibly at an initial cut point
+already counted in \(B\).
+
+An early leaf costs at most \(b^3 L_v\) circle incidences.
+For a leaf at depth \(\ell\) let \(M_v=\card{Q_v}\). Make the points
+of \(Q_v\) vertices and join consecutive points along each open piece.
+There are at least \(I(Q_v,\mathcal A_v)-F_v\) edges. The graph is
+simple since at most one piece contains two specified vertices.
+A generic orthogonal projection separates vertices, is injective on
+each circle plane, keeps distinct projected ellipses distinct and
+keeps each vertex off the images of its nonincident circles. These
+are the same finite exclusions by directions as in
+Lemma~\ref{lem:surface}, together with the directions parallel to a
+circle plane. Thus an edge interior misses every vertex. Pieces of
+one ellipse have disjoint interiors, and two distinct ellipses have
+at most four intersections. Around each tangency or multiple contact
+take a small disk containing no other intersection. At a nonvertex
+join the two ends of each incident strand in the disk by a chord,
+perturbing to avoid triple crossings. Each pair of strands crosses
+at most once there. At a vertex draw the incident ends radially.
+There are at most two ends per supporting ellipse at a contact, so
+the resulting drawing has \(O(L_v^2)\) crossings independently of
+\(F_v\). The crossing lemma \cite{crossing} now gives
+\[
+   I(Q_v,\mathcal A_v)\ll M_v^{2/3}L_v^{2/3}+M_v+F_v .
+\]
+When the graph has fewer than \(4M_v\) edges the linear term suffices.
+
+At full depth \(\max M_v\ll_\eps n^{\eps/20} M_B/T^3\) and
+\(\sum_v M_v\le M_B\). The sum of the mixed terms is bounded by
+\((\sum_v M_v^2)^{1/3}(\sum_v L_v)^{2/3}\), where the first sum is at
+most \(M_B\max M_v\). Equations~\eqref{eq:visits} and \eqref{eq:pieces},
+with the early leaves and the initial cut points included, give
+\begin{equation}\label{eq:leaf}
+ I(Y,\cC_B)\ll_\eps n^{\eps/2}
+ \bigl(M_B^{2/3}L_0^{2/3}T^{-1/3}+M_B+L_0T+L_0^{4/3}\bigr),
+\end{equation}
+where \(Y\) is exactly the union of the leaf query lists. All other
+queries have been charged in \eqref{eq:exceptional} or \eqref{eq:sep}.
+
+\subsection{The exponents}
+By \eqref{eq:coarse}, for \(0<\theta\le1\) we have
+\(\sum_B M_B^\theta\ll R^3 M_0^\theta\) by H\"older. This uses only
+the average population of the query lists. Sum
+\eqref{eq:conversion}, \eqref{eq:exceptional}, \eqref{eq:sep} and
+\eqref{eq:leaf} with this inequality, adding the small-block cost.
+In units of \(1/69\), the exponents of \(R^3,M_0,A_0,L_0,T\) are
+respectively \(39,56,30,48,16\). Table~\ref{tab:costs} gives the six
+terms attaining the maximum.
+
+\begin{table}[htbp]
+\centering
+\caption{The six costs of exponent \(103/69\) before the \(\eps\)-loss.}
+\label{tab:costs}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Source & Cost over all blocks & \(69\) times the exponent\\
+\midrule
+Fine-cell visits & \(nD^2\) & \(69+2(17)\)\\
+Exceptional surfaces & \(R^3 M_0^{3/5} A_0^{4/5} L_0^{2/15}\)
+ & \(39+(168+120+32)/5\)\\
+Query separators & \(R^3 M_0^{3/5} A_0^{4/5} T^{2/5}\)
+ & \(39+(168+120+32)/5\)\\
+Leaf incidences & \(R^3 M_0^{2/3} L_0^{2/3} T^{-1/3}\)
+ & \(39+(112+96-16)/3\)\\
+Circle visits & \(R^3 L_0 T\) & \(39+48+16\)\\
+Initial cuts & \(R^3 L_0^{4/3}\) & \(39+64\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The other numerators are \(51\) for \(D^3\), \(39\) for \(R^3\),
+\(87\) for \(R^3L_0\), \(95\) for \(R^3M_0\), \(85\) for
+\(R^3A_0 L_0^{1/3}\), and \(101\) for \(R^3A_0T^2\).
+This proves Theorem~\ref{thm:A}.
+
+To see the limitation of these estimates, write
+\(D\asymp n^d,\ R\asymp n^r,\ T\asymp n^t\). The exponents of
+the first, fourth, fifth and sixth rows of Table~\ref{tab:costs} are
+\[
+  1+2d,\qquad 2-2d+(r-t)/3,\qquad
+  2-3d+t,\qquad 8/3-4d-r .
+\]
+Their weighted mean with weights \(13,6,2,2\) is identically \(103/69\).
+Hence the maximum of the costs in the table cannot have a smaller
+exponent for any choice of these three powers. The improvement over
+\(295/197\) is \(64/13593\), multiplying the saving below \(3/2\)
+by \(197/69\).
+
+\section{Spheres with few points on each circle}\label{sec:spheres}
+We first allow different spheres to retain different subsets of the
+points they contain. This will let us keep fixed multiplicity bounds
+at the last level of a cutting. Write \(F=O^*(G)\) if for every
+\(\eps>0\) we have \(F\ll_\eps m^\eps G\).
+
+\begin{prop}\label{prop:assigned}
+For each \(\eps>0\) there is \(C_\eps\) with the following property.
+Let \(P\subset\R^3\) consist of \(m\ge2\) points and let
+\(k,s\ge C_\eps\log(2m)\). To each of \(K\) distinct spheres \(S\)
+assign \(P(S)\subseteq P\cap S\) satisfying
+\[
+   k\le\card{P(S)}\le2k,\qquad
+   \card{P(S)\cap C}\le 2k/s \quad\text{for every circle }C\subset S .
+\]
+Then \eqref{eq:rich} holds.
+\end{prop}
+
+\subsection{Pencils and cuttings in the space of spheres}
+Write the equation of a sphere as
+\(\norm{x}^2=v\cdot x+w\) and identify it with \(y=(v,w)\in\R^4\).
+A point \(x\in\R^3\) determines the hyperplane
+\(H_x=\{y:y\cdot(x,1)=\norm{x}^2\}\). The spheres through a circle
+\(C\) give an affine line \(\ell_C\). Indeed, three noncollinear
+points of the circle impose three independent linear conditions,
+and every sphere through the triple contains the circle. Every point
+of that line represents a sphere, since its equation has these three
+distinct real solutions. Two distinct members of the pencil meet in
+exactly \(C\). In particular different circles give different lines.
+
+Suppose \(B\) points of \(\R^4\) are incident to lines of total
+weight \(W\), with each weight at most \(U\). A generic projection
+to the plane preserves the distinctness of the points and lines.
+Let \(N(z)\) be the number of lines of weight at least \(z\). Applying
+the Szemer\'edi--Trotter theorem \cite{st} at each \(0<z\le U\)
+and integrating gives a weighted incidence bound
+\[
+   c\bigl(B^{2/3}W^{2/3}U^{1/3}+W+BU\bigr).
+\]
+Here \(\int_0^U N(z)\,dz=W\) and
+\(\int_0^U N(z)^{2/3}\,dz\le U^{1/3}W^{2/3}\).
+Take the absolute constant \(c\ge1\). If each point has weighted
+incidence at least \(t>0\) and \(cU\le t/2\), absorption of the last
+term and solution of the other two inequalities give
+\begin{equation}\label{eq:pencil}
+      B\ll W/t+W^2U/t^3 .
+\end{equation}
+
+\begin{lemma}\label{lem:simplex}
+Let \(\Sigma\) be a bounded relatively open \(d\)-simplex in \(\R^4\),
+\(0\le d\le4\), and let \(u\) hyperplanes be given. For \(b\ge2\),
+\(\Sigma\) is a disjoint union of \(O((b\log(2b))^d)\) relatively open
+simplices of dimensions at most \(d\), each crossed by at most \(u/b\)
+hyperplanes. A hyperplane crosses a simplex if it meets its relative
+interior without containing the simplex.
+\end{lemma}
+
+\begin{proof}
+There is nothing to show when \(d=0\) or \(u=0\).
+For a simplex of any dimension at most four, crossing is equivalent
+to the values of a defining affine form at its vertices having both
+strict signs. Among \(N\) hyperplanes the possible sign vectors at one
+vertex, including zeros, are the faces of their arrangement and
+number \(O((N+1)^4)\). At most five vertex sign vectors therefore
+give only \(O((N+1)^{20})\) possible sets of crossing hyperplanes.
+The same trace bound holds on any sublist, including repetitions.
+
+For completeness, draw two independent samples of \(q\) hyperplanes
+uniformly with replacement, where \(q=\lceil A b\log(2b)\rceil\) for
+a sufficiently large absolute \(A\). If the first sample misses a
+crossing set of relative size \(>1/b\), fix one such set depending
+only on that sample. With probability at least \(1/2\) the second
+sample contains at least \(q/(2b)\) occurrences from it, by the
+binomial tail bound. Conditional on the pooled sample, the two
+halves are a uniform split. A specified trace with \(j\ge q/(2b)\)
+occurrences lies entirely in the second half with probability at most
+\(2^{-j}\). Hence the probability of a miss is at most
+\(O((2q+1)^{20}2^{-q/(2b)})<1\) upon increasing \(A\).
+This is the double-sampling argument for \(\eps\)-nets
+\cite{hw}. Take a successful sample, or use the whole list if \(u\le q\).
+
+Clip its arrangement to the closed parent simplex. Subdivide every
+face by its face flags, compatibly on boundaries. The clipped
+arrangement has \(O((q+d+1)^d)\) flags. To see this, include the
+supporting hyperplanes of the parent facets. A full flag chooses a
+facet support in at most \(q+d+1\) ways, a flag in the induced
+\((d-1)\)-arrangement, and one of at most two adjacent full cells.
+Induction counts full flags, and each has \(O_d(1)\) subflags.
+Hyperplanes containing the ambient affine hull can be omitted in
+this count. Retain the relatively open simplices in the parent
+domain. No sampled hyperplane crosses any one of them, including
+those in a proper face. The hitting property gives the asserted
+crossing bound in every dimension.
+\end{proof}
+
+\subsection{Peeling circles and routing spheres}
+\begin{proof}[Proof of Proposition~\ref{prop:assigned}]
+We may suppose \(K>0\), so \(k\le m\).
+Fix \(0<\delta<\eps/10\) and choose a constant integer \(b=b(\eps)\)
+large enough that Lemma~\ref{lem:simplex} gives at most \(b^{4+\delta}\)
+children in all dimensions together. Set
+\[
+ u_j=m/b^j,\qquad h_0=2+\lceil2\log_b(2m)\rceil,\qquad
+ \lambda=\frac{k}{100h_0},\qquad c_0=\frac1{100}.
+\]
+Choose \(C_\eps\) so that \(k,s\ge400 c h_0\) and
+\(c_0 k^{3/2}/\sqrt{h_0}\ge1\). Let \(J\) be the least \(j\ge0\) with
+\begin{equation}\label{eq:stop}
+       u_j\le c_0 k^{3/2}/\sqrt{h_0}.
+\end{equation}
+Thus \(J\le\lceil\log_b m\rceil\le h_0\). The root is an open bounded
+four-simplex containing all \(K\) dual sphere points, with primal list
+\(U_0=P\).
+
+Consider a node at level \(j\le J\) with primal list \(U_j\) of
+size at most \(u_j\). As long as a circle \(C\) contains at least
+\(u_j/\lambda\) remaining points, pick it, assign to it all the
+remaining points on it, denoted \(A_C\), and erase them. At most
+\(\lambda\) circles are picked. Their assigned sets are disjoint, and
+every circle has fewer than \(u_j/\lambda\) points in the remainder
+\(U_j'\). Charge a sphere \(S\) at this node exactly when
+\begin{equation}\label{eq:charge}
+       \sum_{\substack{C\ {\rm picked}\\ C\subset S}}
+                \card{A_C\cap P(S)}\ \ge\ \lambda .
+\end{equation}
+Give \(\ell_C\) weight \(w(C)=\min(\card{A_C},2k/s)\).
+Each summand in \eqref{eq:charge} is bounded by \(w(C)\). Thus a
+charged sphere point has weighted incidence at least \(\lambda\).
+Disjoint assignment gives \(W\le u_j\), and \(cU\le c(2k/s)\le
+\lambda/2\). At the root, \eqref{eq:pencil} bounds the number charged by
+\begin{equation}\label{eq:root}
+     O\bigl(h_0 m/k+h_0^3m^2/(s k^2)\bigr).
+\end{equation}
+At a nonroot node \(U_j\) is contained in its parent's post-peeling
+remainder. Consequently every weight is also at most
+\(u_{j-1}/\lambda=b u_j/\lambda\). Use this second bound in the
+numerator of \eqref{eq:pencil}. It gives
+\begin{equation}\label{eq:child}
+      O\bigl(u_j/\lambda+b u_j^3/\lambda^4\bigr)
+\end{equation}
+charged spheres at that node.
+
+For an uncharged sphere the assigned sets on contained circles cost
+less than \(\lambda\) of its points in \(P(S)\). Every other picked
+circle meets \(S\) at most twice, so those assignments cost at most
+\(2\lambda\) more. If \(j<J\), cut the parent simplex with the
+hyperplanes \(H_x\) for \(x\in U_j'\) as in Lemma~\ref{lem:simplex}.
+Each uncharged dual point belongs to a unique relatively open child
+\(\sigma\). A vertex child contains at most one sphere point and ends
+there. At a positive-dimensional child keep
+\[
+      U_\sigma=\{x\in U_j':H_x\text{ crosses }\sigma\},
+       \qquad \card{U_\sigma}\le u_j/b=u_{j+1}.
+\]
+A hyperplane missing \(\sigma\) contributes no point to any sphere
+routed there. For the containing hyperplanes fix two distinct points
+\((v_1,w_1),(v_2,w_2)\) in \(\sigma\). Every corresponding \(x\)
+satisfies
+\[
+       (v_1-v_2)\cdot x+(w_1-w_2)=0.
+\]
+If \(v_1=v_2\), then \(w_1\ne w_2\) and the equation is inconsistent.
+Otherwise all these \(x\) lie in one plane, which meets a routed sphere
+in a circle, a point, or the empty set. This transfer costs at most
+\(\max(1,2k/s)\) further members of \(P(S)\).
+
+\paragraph{Terminal incidences.}
+Along a path to a surviving sphere there have been \(J+1\) peelings,
+including the last, and \(J\) transfers. The total loss is bounded by
+\begin{equation}\label{eq:loss}
+    3(J+1)\lambda+J\max(1,2k/s)\le k/2 .
+\end{equation}
+Indeed \(J+1\le2h_0\), and \(k,s\ge400c h_0\) give
+\(\max(1,2k/s)\le k/(200h_0)\). At a final node each surviving
+sphere retains at least \(k/2\) members of \(P(S)\cap U_J'\).
+For \(B\) such spheres, count multiplicities of these particular
+sets on \(U_J'\). The sum of multiplicities is at least \(Bk/2\).
+The diagonal part of the sum of their squares is at most \(2Bk\),
+by \(\card{P(S)}\le2k\). For each ordered pair of distinct spheres,
+their intersection is empty, a point or a circle. Its overlap in
+\(U_J'\) is at most \(\max(1,u_J/\lambda)\) by the last peeling.
+Cauchy--Schwarz gives
+\[
+     B^2k^2/4\le u_J\bigl(2Bk+B(B-1)\max(1,u_J/\lambda)\bigr).
+\]
+From \eqref{eq:stop},
+\(u_J^2/\lambda\le100c_0^2 k^2\) and
+\(u_J\le c_0 k^2\). Both are at most \(k^2/8\).
+Absorbing the quadratic term leaves \(B\le16u_J/k\).
+
+If \(J=0\), the root peeling followed by this last estimate costs
+\eqref{eq:root} and \(O(m/k)\) survivors. This proves the proposition
+in this case. Suppose \(J\ge1\). Failure of \eqref{eq:stop} at \(J-1\)
+gives
+\[
+       X:=b^J < b m\sqrt{h_0}/(c_0 k^{3/2}).
+\]
+At level \(j\) put \(x=b^j\). There are at most \(x^{4+\delta}\)
+nodes, each contributing \eqref{eq:child}, at most one sphere at a
+vertex, or \(O(u_J/k)\) additional survivors at the last level.
+Summing the geometric sequences for \(1\le j\le J\), the contribution
+in addition to \eqref{eq:root} is at most a constant depending on
+\(b\) times
+\[
+  h_0^4 X^\delta
+     \left(\frac{m}{k}X^3+\frac{m^3}{k^4}X+X^4\right).
+\]
+Substitution of the bound for \(X\) gives respectively
+\(m^4/k^{11/2},m^4/k^{11/2},m^4/k^6\), up to powers of \(h_0\)
+and constants depending on \(b\). By minimality, \(X\le b m\)
+since the stopping threshold is at least one. Thus \(X^\delta\)
+and all powers of \(h_0\) fit in \(O_\eps(m^\eps)\).
+Together with \eqref{eq:root} this proves \eqref{eq:rich}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Fix \(s_*>1\). For \(s\ge s_*\), apply
+Proposition~\ref{prop:assigned} with loss \(\eps/2\) as soon as
+\(k,s\ge C_{\eps/2}\log(2m)\). Choose any \(k\) incident points for
+each \(P(S)\). If there is a sphere, three of its points give a
+circle, so \(3\le k/s\). Hence whenever either logarithmic hypothesis
+fails, \(s\le C_{\eps/2}\log(2m)\).
+Choose a constant \(\alpha\) strictly between \(1/s_*\) and one.
+Every circle on \(S\) contains at most \(k/s\le\card{P\cap S}/s_*\)
+points. The fixed-\(\alpha\) rich-sphere theorem of Apfelbaum and
+Sharir \cite{as} then gives
+\[
+      K\ll_{\eps,s_*} m^{\eps/2}
+              (m^4/k^{11/2}+m^2/k^2).
+\]
+In its second term write \(m^2/k^2=s\,m^2/(s k^2)\) and absorb
+\(s=O_\eps(\log(2m))\) in the remaining \(m^{\eps/2}\). Taking
+\(s_*=2\) gives the uniform assertion.
+\end{proof}
+
+The separation from \(s=1\) is necessary. At \(s=1\), \(k\) points
+on a single circle belong to arbitrarily many spheres through that
+circle. Even for \(s>1\) the constant cannot be uniform down to one.
+Place \(k-1\) points on the unit circle in \(z=0\) and \(k\)
+distinct points on the positive \(z\)-axis, with \(k\ge4\). Each axial
+point of height \(a\) determines with the circle a sphere. Its axial
+intersections have heights \(a\) and \(-1/a\), so it has exactly \(k\)
+of the \(m=2k-1\) points. Any other circle on it contains at most two
+base points and one axial point. For \(s=k/(k-1)\) the circle cap
+holds on all \(k\) spheres, while the parenthesis in \eqref{eq:rich}
+is \(O(1)\).
+
+\section{Parallel sections of spheres}\label{sec:layers}
+It is possible to prescribe the size of a horizontal section through the
+equation of a sphere. Placing points on several levels allows two
+parameters of that equation to vary independently.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Take integers \(h\ge2,\ L\ge100h^2,\ u\ge2h\).
+In each plane \(z=j\), \(1\le j\le h\), place \(u\) distinct points
+on each circle \(x^2+y^2=t\), for \(t=1,\ldots,L\). This gives
+\(m=huL\) points. Take the spheres
+\begin{equation}\label{eq:layers}
+   x^2+y^2+z^2=a+bz,\qquad
+   a\in[L/3,L/2]\cap\mathbb Z,\quad
+   b\in[1,L/(4h)]\cap\mathbb Z .
+\end{equation}
+The center \((0,0,b/2)\) and squared radius \(a+b^2/4\) distinguish
+the parameters. At level \(j\) the squared section radius is the
+integer \(a+bj-j^2\), between \(L/3-h^2\) and \(3L/4\), hence in
+\([1,L]\). Thus each sphere contains exactly \(k=hu\) points.
+Its horizontal circles carry at most \(u\) points each. A
+nonhorizontal circle meets each of the \(h\) planes in at most two
+points, and \(2h\le u\). Consequently the maximum circle population is
+exactly \(k/h\), independently of the placement along each circle.
+The number of spheres satisfies
+\begin{equation}\label{eq:lower}
+   K\asymp L(L/h)=\frac{m^2}{h k^2}.
+\end{equation}
+
+For fixed \(c_1\ge0\) choose an integer \(C\ge3\) with
+\(6C>c_1+15/2\). Let \(s=h\) tend to infinity, take \(L=s^4\)
+and \(u=L^C\). Then \(m=s^{5+4C}\), \(k=s^{1+4C}\), and
+\(K\asymp s^7\). The respective orders of the comparison terms are
+\begin{align*}
+   m^4/k^5 &= s^{15-4C},&
+   s^{c_1}m^4/k^{11/2} &= s^{c_1+29/2-6C},\\
+   m^2/(s^p k^2)&=s^{8-p},&
+   m/k &= s^4 .
+\end{align*}
+For \(p>1\) all four exponents are strictly below seven. Taking
+\(\eps\) smaller than the least gap divided by \(5+4C\) proves both
+assertions, including the \(m^\eps\) loss. These parameters also
+exceed the logarithmic thresholds in Proposition~\ref{prop:assigned}
+with \(P(S)=P\cap S\).
+\end{proof}
+
+\paragraph{The rich-sphere citation in \arxivzahl.}
+Take \(h=3,\ \alpha=2/5,\ u=L^3\) in \eqref{eq:layers}. Each circle
+on a selected sphere has at most \(k/3<\alpha k\) points, so the
+example satisfies even strict \(\alpha\)-nondegeneracy. Here
+\(m=3L^4,\ k=3L^3,\ K\asymp L^2\), whereas
+\[
+         m^4/k^5+m/k=L/3+L .
+\]
+Theorem~2.5 of \arxivzahl\ \cite{zahl} gives the latter expression
+with a constant depending on \(\alpha\) as a count of rich
+nondegenerate spheres for arbitrary \(m,k\), citing Apfelbaum and
+Sharir. Their published estimate \cite{as} is
+\(O^*(m^4/k^{11/2}+m^2/k^2)\). Its second term is of order \(L^2\)
+in this example. When \(k^3/m^2\) is bounded, their estimate does give
+\(O^*(m^4/k^5)\), retaining the arbitrarily small power loss.
+Dropping the second term in favor of \(m^4/k^5\) in general
+would require a restriction on the parameters. Thus the citation
+alone does not justify the unrestricted estimate invoked in Cases
+(A) and (B) of that preprint. The example concerns the auxiliary
+rich-sphere estimate and is compatible with other arguments in those
+cases and with Zahl's unit-distance theorem. Section~\ref{sec:unit}
+uses the corrected circle cutting.
+
+\paragraph{Computational checks.}
+The accompanying script checks the affine exponent identity and loss
+calculations by exact arithmetic. For \(h=3,\ L=1200,\ u=6\), it
+also enumerates the circles through triples of points on twenty
+specified spheres in \eqref{eq:layers}. The asymptotic conclusions
+follow from the preceding arguments for arbitrary parameters.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}\small
+\bibitem{crossing}
+M. Ajtai, V. Chv\'atal, M. M. Newborn and E. Szemer\'edi,
+\href{https://doi.org/10.1016/S0304-0208(08)73484-4}{Crossing-free subgraphs},
+in \emph{Theory and Practice of Combinatorics}, North-Holland Math. Stud.
+\textbf{60}, North-Holland, Amsterdam, 1982, 9--12.
+
+\bibitem{as}
+R. Apfelbaum and M. Sharir,
+\href{https://doi.org/10.1017/S0963548311000010}{Non-degenerate spheres in three dimensions},
+\emph{Combin. Probab. Comput.} \textbf{20} (2011), no.~4, 503--512.
+
+\bibitem{bb}
+S. Barone and S. Basu,
+\href{https://doi.org/10.1007/s00454-011-9391-3}{Refined bounds on the number of connected components of sign conditions on a variety},
+\emph{Discrete Comput. Geom.} \textbf{47} (2012), no.~3, 577--597.
+
+\bibitem{cegsw}
+K. L. Clarkson, H. Edelsbrunner, L. J. Guibas, M. Sharir and E. Welzl,
+\href{https://doi.org/10.1007/BF02187783}{Combinatorial complexity bounds for arrangements of curves and spheres},
+\emph{Discrete Comput. Geom.} \textbf{5} (1990), no.~2, 99--160.
+
+\bibitem{erdos}
+P. Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1960-08.pdf}{On sets of distances of \(n\) points in Euclidean space},
+\emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} \textbf{5}
+(1960), 165--169.
+
+\bibitem{gk}
+L. Guth and N. H. Katz,
+\href{https://doi.org/10.4007/annals.2015.181.1.2}{On the Erd\H{o}s distinct distances problem in the plane},
+\emph{Ann. of Math.} (2) \textbf{181} (2015), no.~1, 155--190.
+
+\bibitem{hw}
+D. Haussler and E. Welzl,
+\href{https://doi.org/10.1007/BF02187876}{\(\eps\)-nets and simplex range queries},
+\emph{Discrete Comput. Geom.} \textbf{2} (1987), no.~2, 127--151.
+
+\bibitem{kmss}
+H. Kaplan, J. Matou\v{s}ek, Z. Safernov\'a and M. Sharir,
+\href{https://doi.org/10.1017/S0963548312000144}{Unit distances in three dimensions},
+\emph{Combin. Probab. Comput.} \textbf{21} (2012), no.~4, 597--610.
+
+\bibitem{mp}
+J. Matou\v{s}ek and Z. Pat\'akov\'a,
+\href{https://doi.org/10.1007/s00454-015-9701-2}{Multilevel polynomial partitions and simplified range searching},
+\emph{Discrete Comput. Geom.} \textbf{54} (2015), no.~1, 22--41.
+
+\bibitem{ps}
+J. Pach and M. Sharir,
+\href{https://doi.org/10.1017/S0963548397003192}{On the number of incidences between points and curves},
+\emph{Combin. Probab. Comput.} \textbf{7} (1998), no.~1, 121--127.
+
+\bibitem{sz}
+M. Sharir and J. Zahl,
+\href{https://doi.org/10.1016/j.jcta.2017.02.006}{Cutting algebraic curves into pseudo-segments and applications},
+\emph{J. Combin. Theory Ser. A} \textbf{150} (2017), 1--35.
+
+\bibitem{erratum}
+M. Sharir and J. Zahl,
+\href{https://doi.org/10.1093/imrn/rnab119}{Erratum: \textquotedblleft{}Breaking the \(3/2\) barrier for unit distances in three dimensions\textquotedblright},
+\emph{Int. Math. Res. Not. IMRN} \textbf{2023} (2023), no.~2,
+1795--1800. Published online in 2021.
+
+\bibitem{st}
+E. Szemer\'edi and W. T. Trotter, Jr.,
+\href{https://doi.org/10.1007/BF02579194}{Extremal problems in discrete geometry},
+\emph{Combinatorica} \textbf{3} (1983), nos.~3--4, 381--392.
+
+\bibitem{zahl13}
+J. Zahl,
+\href{https://doi.org/10.55016/ojs/cdm.v8i1.62120}{An improved bound on the number of point-surface incidences in three dimensions},
+\emph{Contrib. Discrete Math.} \textbf{8} (2013), no.~1, 100--121.
+
+\bibitem{zahl}
+J. Zahl,
+\href{https://doi.org/10.1093/imrn/rnx336}{Breaking the \(3/2\) barrier for unit distances in three dimensions},
+\emph{Int. Math. Res. Not. IMRN} \textbf{2019} (2019), no.~20,
+6235--6284. Corrected text at \arxivzahl.
+\end{thebibliography}
+
+\end{document}
